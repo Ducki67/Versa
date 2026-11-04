@@ -10,10 +10,37 @@ export function getVersionInfo(userAgent: string): {
   );
   if (!match) return { season: 1, build: 1.0, CL: "0" };
   return {
-    season: parseInt(match[1]),
-    build: parseFloat(`${match[1]}.${match[2]}`),
+    season: Math.max(1, parseInt(match[1])),
+    build: Math.max(1.0, parseFloat(`${match[1]}.${match[2]}`)),
     CL: match[3],
   };
+}
+
+export function resolveVersion(userAgent: string | null | undefined): {
+  season: number;
+  build: number;
+  CL: string;
+  lobby: string;
+} {
+  const raw = userAgent ?? "";
+  let cl = 0;
+  let build = 0;
+
+  const clMatch = raw.match(/-CL-(\d+)/i) ?? raw.match(/-(\d{6,})/);
+  if (clMatch) cl = Number(clMatch[1]);
+
+  const threePart = raw.match(/Release-(\d+)\.(\d+)\.(\d+)/i);
+  const twoPart = raw.match(/Release-(\d+\.\d+)/i);
+  if (threePart) build = Number(`${threePart[1]}.${threePart[2]}${threePart[3]}`);
+  else if (twoPart) build = Number(twoPart[1]);
+
+  if (!build && cl && cl !== undefined) build = 1.0; // simplified - no CL_TO_BUILD map
+  if (!build) build = 1.0;
+
+  const season = Math.max(1, Math.floor(build));
+  const lobby = `LobbySeason${season}`;
+
+  return { season, build, CL: String(cl), lobby };
 }
 
 export function makeID(): string {

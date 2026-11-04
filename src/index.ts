@@ -20,11 +20,6 @@ import partyRoutes from "./routes/party";
 import discoveryRoutes from "./routes/discovery";
 import { startXmpp } from "./xmpp/server";
 import { startMatchmaker } from "./matchmaker/server";
-import { bridgePeerOpened, bridgePeerMessage, bridgePeerGone } from "./xmpp/bridge";
-import crypto from "crypto";
-import path from "path";
-
-const BRIDGE_SECRET = crypto.randomUUID();
 
 const app = new Hono();
 
@@ -107,63 +102,22 @@ const KILL_PORTS = (process.env.KILL_OCCUPIED_PORTS || "true").toLowerCase() !==
 let PORT = parseInt(process.env.PORT || "3551");
 let XMPP_PORT = parseInt(process.env.XMPP_PORT || "85");
 let MATCHMAKER_PORT = parseInt(process.env.MATCHMAKER_PORT || "80");
-let XMPP_TCP_PORT = parseInt(process.env.XMPP_TCP_PORT || "5222");
 
 if (KILL_PORTS) {
   freePort(PORT);
   freePort(XMPP_PORT);
   freePort(MATCHMAKER_PORT);
-  freePort(XMPP_TCP_PORT);
 } else {
   PORT += 1;
   XMPP_PORT += 1;
   MATCHMAKER_PORT += 1;
-  XMPP_TCP_PORT += 1;
   process.env.PORT = String(PORT);
   process.env.XMPP_PORT = String(XMPP_PORT);
   process.env.MATCHMAKER_PORT = String(MATCHMAKER_PORT);
-  process.env.XMPP_TCP_PORT = String(XMPP_TCP_PORT);
-  logger.info("Port shift enabled", `HTTP :${PORT} XMPP :${XMPP_PORT} MM :${MATCHMAKER_PORT} TCP :${XMPP_TCP_PORT}`);
+  logger.info("Port shift enabled", `HTTP :${PORT} XMPP :${XMPP_PORT} MM :${MATCHMAKER_PORT}`);
 }
 
-Bun.serve<{ bridge?: boolean }>({
-  fetch(req, srv) {
-    const url = new URL(req.url);
-    if (url.pathname === "/internal/xmpp-bridge") {
-      if (req.headers.get("x-bridge-secret") !== BRIDGE_SECRET) return new Response("forbidden", { status: 403 });
-      const ok = srv.upgrade(req, { data: { bridge: true } });
-      if (ok) return undefined;
-      return new Response("upgrade required", { status: 426 });
-    }
-    return app.fetch(req);
-  },
-  websocket: {
-    open(ws) {
-      if ((ws.data as Record<string, unknown>)?.bridge === true) bridgePeerGone();
-    },
-    message(ws, raw) {
-      if ((ws.data as Record<string, unknown>)?.bridge !== true) return;
-      const text = typeof raw === "string" ? raw : Buffer.from(raw as Uint8Array).toString("utf-8");
-      let msg: Record<string, unknown>;
-      try {
-        msg = JSON.parse(text) as Record<string, unknown>;
-      } catch {
-        return;
-      }
-      if (msg.t === "open" && typeof msg.id === "string") {
-        bridgePeerOpened(msg.id, (out: string) => {
-          try { ws.send(out); } catch {}
-        });
-      } else if ((msg.t === "stream" || msg.t === "data" || msg.t === "close") && typeof msg.id === "string") {
-        bridgePeerMessage(msg.id, msg.t as string, (msg.text as string) || "");
-      }
-    },
-    close(ws) {
-      if ((ws.data as Record<string, unknown>)?.bridge === true) bridgePeerGone();
-    },
-  },
-  port: PORT,
-});
+Bun.serve({ fetch: app.fetch, port: PORT });
 logger.banner(PORT, XMPP_PORT, MATCHMAKER_PORT);
 
 if (XMPP_PORT === MATCHMAKER_PORT) {
@@ -172,23 +126,4 @@ if (XMPP_PORT === MATCHMAKER_PORT) {
 } else {
   startXmpp(XMPP_PORT);
   startMatchmaker(MATCHMAKER_PORT);
-}
-
-try {
-  const certDir = path.join(process.cwd(), "certs");
-  const child = Bun.spawn(["node", "src/xmpp/tcp-bridge.mjs"], {
-    cwd: process.cwd(),
-    env: {
-      ...process.env,
-      XMPP_TCP_PORT: String(XMPP_TCP_PORT),
-      VERSA_BRIDGE_URL: `ws://127.0.0.1:${PORT}/internal/xmpp-bridge`,
-      XMPP_BRIDGE_SECRET: BRIDGE_SECRET,
-      XMPP_CERT_FILE: path.join(certDir, "fullchain.pem"),
-      XMPP_KEY_FILE: path.join(certDir, "privkey.pem"),
-    },
-    stdio: ["ignore", "inherit", "inherit"],
-  });
-  logger.xmpp("tcp bridge spawned", `tcp :${XMPP_TCP_PORT} pid ${child.pid}`);
-} catch {
-  logger.warn("TCP XMPP disabled", "node runtime not available");
 }

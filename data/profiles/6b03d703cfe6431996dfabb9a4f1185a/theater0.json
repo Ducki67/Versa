@@ -1,9 +1,12 @@
 {
-  "accountId": "aa6f2a38e3cd472990165d5ebb1273d5",
+  "accountId": "6b03d703cfe6431996dfabb9a4f1185a",
   "profileId": "theater0",
   "rvn": 1,
   "commandRevision": 0,
   "data": {
+    "created": "2026-10-23T12:38:49.305Z",
+    "wipeNumber": 1,
+    "version": "versa_v1",
     "items": {},
     "stats": {
       "attributes": {}

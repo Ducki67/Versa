@@ -42,6 +42,11 @@ export const LOBBY_BACKGROUNDS: LobbyBg[] = [
   { season: 33, build: 33.0, templateId: "AthenaLoadingScreen:LSID_33", name: "Chapter 6 Season 2", resourcePath: "/Game/UI/LoadingScreens/Chapter6Season2" },
   { season: 34, build: 34.0, templateId: "AthenaLoadingScreen:LSID_34", name: "Chapter 6 Season 3", resourcePath: "/Game/UI/LoadingScreens/Chapter6Season3" },
   { season: 35, build: 35.0, templateId: "AthenaLoadingScreen:LSID_35", name: "Chapter 6 Season 4", resourcePath: "/Game/UI/LoadingScreens/Chapter6Season4" },
+  { season: 36, build: 36.0, templateId: "AthenaLoadingScreen:LSID_36", name: "Chapter 7 Season 1", resourcePath: "/Game/UI/LoadingScreens/Chapter7Season1" },
+  { season: 37, build: 37.0, templateId: "AthenaLoadingScreen:LSID_37", name: "Chapter 7 Season 2", resourcePath: "/Game/UI/LoadingScreens/Chapter7Season2" },
+  { season: 38, build: 38.0, templateId: "AthenaLoadingScreen:LSID_38", name: "Chapter 7 Season 3", resourcePath: "/Game/UI/LoadingScreens/Chapter7Season3" },
+  { season: 39, build: 39.0, templateId: "AthenaLoadingScreen:LSID_39", name: "Chapter 7 Season 4", resourcePath: "/Game/UI/LoadingScreens/Chapter7Season4" },
+  { season: 40, build: 40.0, templateId: "AthenaLoadingScreen:LSID_40", name: "Chapter 8 Season 1", resourcePath: "/Game/UI/LoadingScreens/Chapter8Season1" },
 ];
 
 export function getLobbyBgForSeason(season: number): LobbyBg {

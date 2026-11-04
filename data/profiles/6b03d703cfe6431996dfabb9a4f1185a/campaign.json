@@ -1,0 +1,106 @@
+{
+  "accountId": "6b03d703cfe6431996dfabb9a4f1185a",
+  "profileId": "campaign",
+  "rvn": 33,
+  "commandRevision": 32,
+  "data": {
+    "created": "2026-10-23T12:38:49.138Z",
+    "wipeNumber": 1,
+    "version": "versa_v1",
+    "items": {
+      "296e36c5-6694-4c31-b736-e919c9373754": {
+        "templateId": "Expedition:expedition_air_supplyrun_long_t03",
+        "attributes": {
+          "expedition_expiration_start_time": "2026-10-23T12:38:49.138Z",
+          "expedition_expiration_end_time": "2026-10-23T16:38:49.138Z",
+          "expedition_criteria": [],
+          "level": 1,
+          "expedition_max_target_power": 200,
+          "expedition_min_target_power": 23,
+          "expedition_slot_id": "expedition.generation.air.t03_1"
+        },
+        "quantity": 1
+      },
+      "6c31335e-e30d-4715-8a74-3a1b1d508b93": {
+        "templateId": "Expedition:expedition_survivorscouting_long_t03",
+        "attributes": {
+          "expedition_expiration_start_time": "2026-10-23T12:38:49.138Z",
+          "expedition_expiration_end_time": "2026-10-23T16:38:49.138Z",
+          "expedition_criteria": [],
+          "level": 1,
+          "expedition_max_target_power": 200,
+          "expedition_min_target_power": 23,
+          "expedition_slot_id": "expedition.generation.land.t03_1"
+        },
+        "quantity": 1
+      },
+      "2ecd0089-bff9-48a6-be8e-8ba1f528b5f0": {
+        "templateId": "Expedition:expedition_air_supplyrun_long_t02",
+        "attributes": {
+          "expedition_expiration_start_time": "2026-10-23T12:38:49.138Z",
+          "expedition_expiration_end_time": "2026-10-23T15:08:49.138Z",
+          "expedition_criteria": [],
+          "level": 1,
+          "expedition_max_target_power": 160,
+          "expedition_min_target_power": 15,
+          "expedition_slot_id": "expedition.generation.air.t02_1"
+        },
+        "quantity": 1
+      },
+      "180828b7-97bb-4fe3-a804-cb7fc25c02ce": {
+        "templateId": "Expedition:expedition_sea_supplyrun_medium_t02",
+        "attributes": {
+          "expedition_expiration_start_time": "2026-10-23T12:38:49.138Z",
+          "expedition_expiration_end_time": "2026-10-23T15:08:49.138Z",
+          "expedition_criteria": [],
+          "level": 1,
+          "expedition_max_target_power": 160,
+          "expedition_min_target_power": 15,
+          "expedition_slot_id": "expedition.generation.sea.t02_0"
+        },
+        "quantity": 1
+      },
+      "6f54f6c4-d1f9-4417-9243-de2fcce20be8": {
+        "templateId": "Expedition:expedition_sea_supplyrun_long_t03",
+        "attributes": {
+          "expedition_expiration_start_time": "2026-10-23T12:38:49.138Z",
+          "expedition_expiration_end_time": "2026-10-23T16:38:49.138Z",
+          "expedition_criteria": [],
+          "level": 1,
+          "expedition_max_target_power": 200,
+          "expedition_min_target_power": 23,
+          "expedition_slot_id": "expedition.generation.sea.t03_0"
+        },
+        "quantity": 1
+      },
+      "ebf7acde-0ae1-46c4-a61e-5a42e20ac240": {
+        "templateId": "Expedition:expedition_supplyrun_short_t01",
+        "attributes": {
+          "expedition_expiration_start_time": "2026-10-23T14:09:33.124Z",
+          "expedition_expiration_end_time": "2026-10-23T15:39:33.124Z",
+          "expedition_criteria": [],
+          "level": 1,
+          "expedition_max_target_power": 120,
+          "expedition_min_target_power": 6,
+          "expedition_slot_id": "expedition.generation.land.t01_0"
+        },
+        "quantity": 1
+      }
+    },
+    "stats": {
+      "attributes": {
+        "quest_manager": {},
+        "world_results": [],
+        "homebase": {
+          "townName": "Homebase",
+          "bannerIconId": "StandardBanner15",
+          "bannerColorId": "DefaultColor15"
+        },
+        "homebase_name": "Homebase",
+        "client_settings": {
+          "pinnedQuestInstances": []
+        }
+      }
+    }
+  }
+}

@@ -9,7 +9,6 @@ function backgroundStage(season: number, build: number): string {
   if (build === 11.31 || build === 11.4) return "winter19";
   if (build === 19.01) return "winter2021";
   if (build === 11.1) return "fortnitemares";
-  if (season >= 21) return `season${season}00`;
   if (season === 9) return "default";
   return `season${season}`;
 }

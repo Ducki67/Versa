@@ -1,0 +1,2351 @@
+{
+  "accountId": "6b03d703cfe6431996dfabb9a4f1185a",
+  "profileId": "athena",
+  "rvn": 2,
+  "commandRevision": 1,
+  "data": {
+    "created": "2026-10-23T12:50:14.451Z",
+    "wipeNumber": 1,
+    "version": "versa_v1",
+    "items": {
+      "44a0e79b-ccca-4a66-8977-9facdadbefb8": {
+        "templateId": "AthenaBackpack:BID_001_BlueSquire",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "9d7408d1-eacd-44a6-91d0-a65d838905c3": {
+        "templateId": "AthenaBackpack:BID_002_RoyaleKnight",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "6f5cfc9a-f107-41bc-836f-f3580cd2faa9": {
+        "templateId": "AthenaBackpack:BID_003_RedKnight",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "703f7fdb-233c-49ef-9fec-f91ad3733b1e": {
+        "templateId": "AthenaBackpack:BID_004_BlackKnight",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "f7734812-6e70-4850-bb3f-5382eda5f5ec": {
+        "templateId": "AthenaBackpack:BID_005_Raptor",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "1a063266-ebe9-441f-9a25-169e5c1c4570": {
+        "templateId": "AthenaBackpack:BID_006_SkiDude",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "fd9589f3-925c-469d-92c7-0deaadd54e89": {
+        "templateId": "AthenaBackpack:BID_007_SkiDude_USA",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "a6206f2d-0fa3-44c8-8655-d48632494fae": {
+        "templateId": "AthenaBackpack:BID_008_SkiDude_CAN",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "e1dfb8ab-ec72-4ea5-a0a8-d4cf9d13d1f9": {
+        "templateId": "AthenaBackpack:BID_009_SkiDude_GBR",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "4ee0784b-a391-4b22-8b00-660de7a7d618": {
+        "templateId": "AthenaBackpack:BID_010_SkiDude_FRA",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "6157439c-13c4-45bd-94e8-45431da2a7dd": {
+        "templateId": "AthenaBackpack:BID_011_SkiDude_GER",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "673d3cfa-5b2f-4287-95fa-783a7bda6bec": {
+        "templateId": "AthenaBackpack:BID_012_SkiDude_CHN",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "60de31d3-7062-4d44-86a9-c4ce68c3e70a": {
+        "templateId": "AthenaBackpack:BID_013_SkiDude_KOR",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "954a1a99-c91a-49cd-abb4-ee8fbc9645d4": {
+        "templateId": "AthenaBackpack:BID_014_SkiGirl",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "51b5a29d-8fb5-44a2-8bea-86d84f531fe5": {
+        "templateId": "AthenaBackpack:BID_015_SkiGirl_USA",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "34b0a81e-a532-42bd-83e0-74b8b129cb5b": {
+        "templateId": "AthenaBackpack:BID_016_SkiGirl_CAN",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "0c524d05-8cd6-49d5-b992-b6f238d51c3d": {
+        "templateId": "AthenaBackpack:BID_017_SkiGirl_GBR",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "864c7281-fd88-4a71-aaa1-4f3bc2d5b253": {
+        "templateId": "AthenaBackpack:BID_018_SkiGirl_FRA",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "d4375226-deac-49c0-91b8-5301aa330fcb": {
+        "templateId": "AthenaBackpack:BID_019_SkiGirl_GER",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "d24fcb5f-078b-4055-854c-4098cba54d4a": {
+        "templateId": "AthenaBackpack:BID_020_SkiGirl_CHN",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "eaf36575-8752-41db-8239-b55fadea7fe1": {
+        "templateId": "AthenaBackpack:BID_021_SkiGirl_KOR",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "893e74bd-696a-4c70-8385-641c0b8781b1": {
+        "templateId": "AthenaBackpack:BID_022_Cupid",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "9ec37285-4b78-4964-bd0b-9990c9c7b103": {
+        "templateId": "AthenaBackpack:BID_023_Pinkbear",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "5759dc52-6ee7-439f-b334-52fbfa1acd47": {
+        "templateId": "AthenaBackpack:BID_024_Space",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "704a8763-7bc2-4d75-b81e-e1ba41e627b3": {
+        "templateId": "AthenaBackpack:BID_025_Tactical",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "700d974c-f9e7-4261-937c-3b50ab038e6c": {
+        "templateId": "AthenaBackpack:BID_026_Brite",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "5fbc94de-a6c1-4fbb-b167-57c8f4986470": {
+        "templateId": "AthenaBackpack:BID_027_Scavenger",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "ff9e402b-bb92-4680-98bb-cebded6b19c1": {
+        "templateId": "AthenaBackpack:BID_028_SpaceBlack",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "b206a737-abf7-4c3f-80fb-1258af5f92aa": {
+        "templateId": "AthenaBackpack:BID_029_RetroGrey",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "153bf840-0ee2-43d8-afa0-0a88be11e9af": {
+        "templateId": "AthenaBackpack:BID_030_TacticalRogue",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "ca195d2f-f09b-41d6-b674-2ddf0d73bbd0": {
+        "templateId": "AthenaBackpack:BID_031_Dinosaur",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "78b88544-17c2-4bea-a6bc-7feee97c3918": {
+        "templateId": "AthenaBackpack:BID_032_FounderMale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "91096f48-84c3-4b2b-9030-e2314c4f093c": {
+        "templateId": "AthenaBackpack:BID_033_FounderFemale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "d0b8985d-4ee3-417c-93ef-eec1b2fa633e": {
+        "templateId": "AthenaBackpack:BID_034_RockerPunk",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [
+            {
+              "channel": "Material",
+              "active": "Mat1",
+              "owned": [
+                "Mat1",
+                "Mat2"
+              ]
+            }
+          ],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "0588c23a-c303-4505-b7b8-fbe2e6e50b94": {
+        "templateId": "AthenaBackpack:BID_035_Scathach",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "af002dd8-6e1a-45ee-ac3f-8728e956896f": {
+        "templateId": "AthenaBackpack:BID_036_Raven",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "e79b3fad-3a52-45df-b1af-9ffea2f6f701": {
+        "templateId": "AthenaBackpack:BID_037_BunnyMale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [
+            {
+              "channel": "Material",
+              "active": "Mat1",
+              "owned": [
+                "Mat1",
+                "Mat2"
+              ]
+            }
+          ],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "50a99680-6e7e-45cf-af7a-e6b5cb4385f2": {
+        "templateId": "AthenaBackpack:BID_038_BunnyFemale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [
+            {
+              "channel": "Material",
+              "active": "Mat1",
+              "owned": [
+                "Mat1",
+                "Mat2"
+              ]
+            }
+          ],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "28606cf5-5444-48e0-8cdb-27adad70d0a8": {
+        "templateId": "AthenaBackpack:BID_039_SpaceBlackFemale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "bbfec5c9-ca18-4722-b459-4781f643bafb": {
+        "templateId": "AthenaBackpack:BID_040_Wukong",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "e77b3393-dcbb-4eda-b76b-07a168047cb0": {
+        "templateId": "AthenaBackpack:BID_041_PajamaParty",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "14698975-1fed-419d-b1cb-bb92420b4541": {
+        "templateId": "AthenaBackpack:BID_042_Fishhead",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "959db1dd-02a9-456c-84f0-79bf25e8fbe1": {
+        "templateId": "AthenaBackpack:BID_043_Pizza",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "b9aafd0c-ad1f-4463-827d-7ce77a7134b3": {
+        "templateId": "AthenaBackpack:BID_044_Robo",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "57b0dc3c-d3f3-4724-8ecd-4fae5f9fb78f": {
+        "templateId": "AthenaBackpack:BID_045_TacticalJungle",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "3e81cfa2-6d5b-4aa4-ba4b-8da558beb89d": {
+        "templateId": "AthenaBackpack:BID_047_Candy",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "56a3a191-bf29-43e8-a5cb-f9ca7746259f": {
+        "templateId": "AthenaBackpack:BID_048_Graffiti",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "6b266a23-7a4e-4c00-9a24-fdce3d70617f": {
+        "templateId": "AthenaBackpack:BID_049_TacticalWoodland",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "f4d960b7-ca6f-430b-8cfe-090bf48f0dd5": {
+        "templateId": "AthenaBackpack:BID_050_Hazmat",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [
+            {
+              "channel": "Material",
+              "active": "Mat1",
+              "owned": [
+                "Mat1",
+                "Mat2"
+              ]
+            }
+          ],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "c2f8e19b-ea39-4307-9c79-f1a5e98b2be4": {
+        "templateId": "AthenaBackpack:BID_051_Merman",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "50d98c3d-a913-471a-a1e6-1d40add8a622": {
+        "templateId": "AthenaBackpack:BID_052_HazmatFemale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [
+            {
+              "channel": "Material",
+              "active": "Mat1",
+              "owned": [
+                "Mat1",
+                "Mat2"
+              ]
+            }
+          ],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "62acd647-5cbe-4ad2-ae98-5db61e525b13": {
+        "templateId": "AthenaBackpack:BID_053_JailbirdMale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "f1da0340-20de-4d63-9439-cf5d3cf9b3a0": {
+        "templateId": "AthenaBackpack:BID_054_JailbirdFemale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "c2b0995f-e332-4a77-bd87-66e775b571dd": {
+        "templateId": "AthenaBackpack:BID_055_PSBurnout",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "a0420aaf-044a-4d39-a9da-6b6048765087": {
+        "templateId": "AthenaBackpack:BID_056_FighterPilot",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "eb640c7c-b0ef-44f0-bac2-0fd73f2c1fcf": {
+        "templateId": "AthenaBackpack:BID_057_Visitor",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "b39da810-19f8-46e2-832d-33bcf7f64f10": {
+        "templateId": "AthenaBackpack:BID_058_DarkEagle",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "336d9881-d1f9-49e0-980e-752b12ad6d39": {
+        "templateId": "AthenaBackpack:BID_059_WWIIPilot",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "926961ca-8d9d-4526-beda-6fcb8c0bb93e": {
+        "templateId": "AthenaBackpack:BID_060_DarkNinja",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "b5efa064-3f61-4b7e-ad2d-cc7b7b9206c8": {
+        "templateId": "AthenaBackpack:BID_061_CarbideOrange",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "6a3c7d33-ebe9-4078-a706-5dd6e6832b4e": {
+        "templateId": "AthenaBackpack:BID_062_Gumshoe",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "cc6fc4b5-0300-4b5c-bfa1-f18e9f7297b6": {
+        "templateId": "AthenaBackpack:BID_063_CuChulainn",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "38772a1c-dfdd-4865-8e07-e316dcd013fa": {
+        "templateId": "AthenaBackpack:BID_064_FuzzyBearInd",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "40db7c13-fb10-4c94-8dea-5576130ae28f": {
+        "templateId": "AthenaBackpack:BID_065_CarbideBlack",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [
+            {
+              "channel": "Material",
+              "active": "Mat1",
+              "owned": [
+                "Mat1",
+                "Mat2"
+              ]
+            }
+          ],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "9b0e5e29-eeeb-41cc-98d1-eb64054cae26": {
+        "templateId": "AthenaBackpack:BID_066_SpeedyRed",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "eed92434-ebd3-4f7f-a874-f9f76a0f2043": {
+        "templateId": "AthenaBackpack:BID_067_GumshoeFemale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "286cf5d5-cab6-4748-ba6e-02bd02b24427": {
+        "templateId": "AthenaBackpack:BID_068_GumshoeDark",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "4526f211-38d4-4c64-b119-1da79869aad1": {
+        "templateId": "AthenaBackpack:BID_069_DecoMale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [
+            {
+              "channel": "Material",
+              "active": "Mat1",
+              "owned": [
+                "Mat1",
+                "Mat2"
+              ]
+            }
+          ],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "2eb2ff70-a058-4837-b5dc-1451a8b23701": {
+        "templateId": "AthenaBackpack:BID_069_DecoMale_ForSwitchLOD1",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [
+            {
+              "channel": "Material",
+              "active": "Mat1",
+              "owned": [
+                "Mat1",
+                "Mat2"
+              ]
+            }
+          ],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "9c7d4190-81ed-445c-b2fc-3740d0d306be": {
+        "templateId": "AthenaBackpack:BID_070_DecoFemale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [
+            {
+              "channel": "Material",
+              "active": "Mat1",
+              "owned": [
+                "Mat1",
+                "Mat2"
+              ]
+            }
+          ],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "68440e35-5fe6-45c0-b437-5a7aef1ff0f8": {
+        "templateId": "AthenaBackpack:BID_071_VikingFemale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "24577e20-e659-4238-8878-92926efdfb5b": {
+        "templateId": "AthenaBackpack:BID_072_VikingMale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "99aaf9a5-c996-45ed-b40f-fd4fac5bf6db": {
+        "templateId": "AthenaBackpack:BID_073_DarkViking",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "ce171e8a-7b77-47ef-b42c-f84f62ea45d7": {
+        "templateId": "AthenaBackpack:BID_074_LifeguardFemale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "aa90197f-8c86-456e-b8a3-2c2a6301968d": {
+        "templateId": "AthenaBackpack:BID_075_TacticalBadass",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "cd01086c-3283-47a0-8a28-8ca5c791b9ba": {
+        "templateId": "AthenaBackpack:BID_076_Shark",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "2230c379-bf32-4fe7-a456-c6e5285055ca": {
+        "templateId": "AthenaBackpack:BID_077_WeGame",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "37ab6bc1-1263-4323-82f8-7f80cb661264": {
+        "templateId": "AthenaBackpack:BID_078_StreetRacerCobraFemale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "ba95dd5b-9fd8-4371-8c19-15b619172c27": {
+        "templateId": "AthenaBackpack:BID_079_Penguin",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "b6bd908e-4e02-431c-a0bc-3df37103bb82": {
+        "templateId": "AthenaBackpack:BID_080_StreetRacerCobraMale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "ce4eb676-324e-4bf7-8ccd-6fecf81b0bc6": {
+        "templateId": "AthenaBackpack:BID_081_ScubaMale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "41007281-f0a8-4fe5-8a80-b25f4888b112": {
+        "templateId": "AthenaBackpack:BID_082_ScubaFemale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "c78370c0-580c-4a10-b5c7-41d657ef3639": {
+        "templateId": "AthenaBackpack:BID_083_LifeguardMale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "797e71b3-c610-4a08-831a-ea2be78d8ed0": {
+        "templateId": "AthenaBackpack:BID_084_Birthday2018",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "15ae1c11-81b3-475c-a729-2b3231d5d748": {
+        "templateId": "AthenaBackpack:BID_085_ModernMilitary",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "77660bc1-9560-45ba-a2fa-d09e01433966": {
+        "templateId": "AthenaBackpack:BID_086_ExerciseFemale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "efc0c6d2-ad3b-4a23-8ddb-f92d7e1721cd": {
+        "templateId": "AthenaBackpack:BID_087_ExerciseMale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "9d41ecd3-0d1d-45da-b097-80ef0a9e2250": {
+        "templateId": "AthenaBackpack:BID_088_SushiChefMale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "d0a4ebb8-73df-4019-94e1-d85fadfd2e98": {
+        "templateId": "AthenaBackpack:BID_089_StreetRacerWhiteFemale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "3704a0e5-5454-4abb-b873-809e1e1a8fd0": {
+        "templateId": "AthenaBackpack:BID_090_StreetRacerWhiteMale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "7a75d956-647e-4a0f-af0f-018b72932fd9": {
+        "templateId": "AthenaBackpack:BID_091_DurrrBurgerHero",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "00fd597d-adc6-454f-a47c-ef5d9fcb0d91": {
+        "templateId": "AthenaBackpack:BID_092_FuzzyBearPanda",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "e44c54ea-e6c2-4316-9093-ebd962ce2bb7": {
+        "templateId": "AthenaBackpack:BID_093_HippieMale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "77fffb8d-5aaf-439f-873b-285276067bf0": {
+        "templateId": "AthenaBackpack:BID_094_HippieFemale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "69b7dc61-5d0a-4a93-b2ef-9de1ae2cc0b2": {
+        "templateId": "AthenaBackpack:BID_095_RavenQuillFemale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "8c59df1d-829f-4097-933e-10a7fb81c818": {
+        "templateId": "AthenaBackpack:BID_096_BikerMale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "ebaf8157-62eb-4310-8701-320ffab15571": {
+        "templateId": "AthenaBackpack:BID_097_BikerFemale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "06496033-992a-468c-97a1-766ec610d9e5": {
+        "templateId": "AthenaBackpack:BID_098_BlueSamuraiMale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "ba4942e9-d4f1-4a9a-b522-2c61f34c6688": {
+        "templateId": "AthenaBackpack:BID_099_BlueSamuraiFemale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "15f366f5-85b1-4635-9e8d-753bf7a765b5": {
+        "templateId": "AthenaBackpack:BID_100_DarkPaintballer",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "c0ebf3b2-9a92-4cb6-94fa-ac8a1065e78e": {
+        "templateId": "AthenaBackpack:BID_101_BlingFemale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "acb0ceb0-94a3-4784-a8e9-e3bab8eedc74": {
+        "templateId": "AthenaBackpack:BID_102_Buckles",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "30f11a04-a0d7-4572-8d6d-c7cc5d5fa122": {
+        "templateId": "AthenaBackpack:BID_103_Clawed",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "891f1674-f3a1-4414-a6c7-196336042f9a": {
+        "templateId": "AthenaBackpack:BID_104_YellowZip",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "796259dc-2cbc-4858-8647-9cffbc807988": {
+        "templateId": "AthenaBackpack:BID_105_GhostPortal",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [
+            {
+              "channel": "Particle",
+              "active": "Particle0",
+              "owned": [
+                "Particle0",
+                "Particle1",
+                "Particle2"
+              ]
+            }
+          ],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "bd30333e-2116-45d6-b724-87a710b2340e": {
+        "templateId": "AthenaBackpack:BID_106_GarageBandMale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "659040eb-c21c-440d-a064-e0042996a53f": {
+        "templateId": "AthenaBackpack:BID_107_GarageBandFemale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "9d7e1acf-7262-4733-99fc-87ca6dc9f99d": {
+        "templateId": "AthenaBackpack:BID_108_Blingmale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "64072223-dbb3-4b51-8e01-e318d37cb142": {
+        "templateId": "AthenaBackpack:BID_108_HacivatMale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [
+            {
+              "channel": "Material",
+              "active": "Mat1",
+              "owned": [
+                "Mat1",
+                "Mat2"
+              ]
+            }
+          ],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "8ab37e5a-ab91-404a-9dea-0b87409aa221": {
+        "templateId": "AthenaBackpack:BID_109_MedicMale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "45a71e31-dd7f-4b70-9bfa-b408b83cc0f2": {
+        "templateId": "AthenaBackpack:BID_110_MedicFemale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "1a2316b3-4192-44b2-88d4-4a3865efa931": {
+        "templateId": "AthenaBackpack:BID_111_ClownFemale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "f79827f2-816e-43dc-847d-7c18271e4339": {
+        "templateId": "AthenaBackpack:BID_112_ClownMale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "48302f62-0b31-47c4-86e9-03ad492cc4a1": {
+        "templateId": "AthenaBackpack:BID_113_DarkVikingFemale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "915d9284-5dfc-41f2-8154-525c9f78544c": {
+        "templateId": "AthenaBackpack:BID_114_ModernMilitaryRed",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "cfe40779-a3d0-44bc-bff7-7528a08120b9": {
+        "templateId": "AthenaBackpack:BID_115_DieselpunkMale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "a6b44036-866f-4eee-ab1b-1cd00c2ecd7c": {
+        "templateId": "AthenaBackpack:BID_116_DieselpunkFemale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "018da972-f57b-4efb-8ebc-592ce3559d10": {
+        "templateId": "AthenaBackpack:BID_117_OctoberfestMale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "b5a62568-bca8-45d5-beba-981b44ff5887": {
+        "templateId": "AthenaBackpack:BID_118_OctoberfestFemale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "32baed9a-2794-41fc-8209-b8cd3a56992c": {
+        "templateId": "AthenaBackpack:BID_119_VampireFemale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "8c8efc29-3161-4a63-afd1-584e568ad882": {
+        "templateId": "AthenaBackpack:BID_120_Werewolf",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "82daa406-4bd3-49f7-a5d2-34958dde8195": {
+        "templateId": "AthenaBackpack:BID_121_RedRiding",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "f61a5330-20e3-477f-b335-6a157149dee4": {
+        "templateId": "AthenaBackpack:BID_122_HalloweenTomato",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "d42f3ead-10f6-4e32-aa28-0152f2373ba7": {
+        "templateId": "AthenaBackpack:BID_123_FortniteDJ",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "36c239b7-427a-498f-a18d-89717f772db8": {
+        "templateId": "AthenaBackpack:BID_124_ScarecrowMale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "3d2a3baa-89be-45ad-91b3-4517eed34e66": {
+        "templateId": "AthenaBackpack:BID_125_ScarecrowFemale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "13b035e0-dfaa-4b85-bbe4-b86b68cb9c5f": {
+        "templateId": "AthenaBackpack:BID_126_DarkBomber",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "361bf437-8237-4ca4-bf70-05d4ab04052a": {
+        "templateId": "AthenaBackpack:BID_127_PlagueMale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "824ea5cd-1e9d-4974-8d13-74812dfd80a1": {
+        "templateId": "AthenaBackpack:BID_128_PlagueFemale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "e55c1733-33e1-42d9-ba97-d5b94eb55c6c": {
+        "templateId": "AthenaBackpack:BID_129_PumpkinSlice",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "3e3758b1-36ee-4be8-aa22-e5c1d76809c0": {
+        "templateId": "AthenaBackpack:BID_130_VampireMale02",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [
+            {
+              "channel": "Material",
+              "active": "Mat1",
+              "owned": [
+                "Mat1",
+                "Mat2"
+              ]
+            }
+          ],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "11042d78-c169-48c8-97f4-2aaf47c117a6": {
+        "templateId": "AthenaBackpack:BID_131_BlackWidowfemale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "10e87c19-7749-46f2-afad-93d51012c17b": {
+        "templateId": "AthenaBackpack:BID_132_BlackWidowMale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "3942e6c5-db6d-4a20-b5e5-a629b55be711": {
+        "templateId": "AthenaBackpack:BID_133_GuanYu",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [
+            {
+              "channel": "Material",
+              "active": "Mat1",
+              "owned": [
+                "Mat1",
+                "Mat2"
+              ]
+            }
+          ],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "ba01b717-b3f0-425c-9a6f-df93ba673b18": {
+        "templateId": "AthenaBackpack:BID_134_MilitaryFashion",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "1f58fccb-fd5c-47ae-a4ce-cded802de238": {
+        "templateId": "AthenaBackpack:BID_135_MuertosFemale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "e36f18d8-38a6-4271-b77a-645900d523b3": {
+        "templateId": "AthenaBackpack:BID_136_MuertosMale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "41a2f2dc-1770-424b-84d0-6ef4eb7afff3": {
+        "templateId": "AthenaBackpack:BID_137_EvilCowboy",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [
+            {
+              "channel": "Parts",
+              "active": "Stage1",
+              "owned": [
+                "Stage1",
+                "Stage2"
+              ]
+            }
+          ],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "cca542a5-da6b-4603-91b9-df5b3a148f57": {
+        "templateId": "AthenaBackpack:BID_138_Celestial",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "6a84ebcb-fd3a-4c51-aa27-27da3f03b990": {
+        "templateId": "AthenaBackpack:BID_139_FuzzyBearHalloween",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "bc96d64c-0f1e-4949-9012-35699479293a": {
+        "templateId": "AthenaBackpack:BID_140_StreetOpsMale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "a1c7f7cc-27ed-4bef-9a33-9ddda3d1b82d": {
+        "templateId": "AthenaBackpack:BID_141_StreetOpsFemale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "f57dd86d-260d-438b-823a-ef1be6c6c9be": {
+        "templateId": "AthenaBackpack:BID_142_RaptorArcticCamo",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "8b939b8b-262a-42eb-830e-af1e3e7eb0a4": {
+        "templateId": "AthenaBackpack:BID_142_SamuraiUltra",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "be89f85e-5f71-41a9-b89e-5276feb0a67f": {
+        "templateId": "AthenaBackpack:BID_143_MadCommanderMale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "b4ff565a-ed5e-4aeb-9c3c-440b48c5d4e9": {
+        "templateId": "AthenaBackpack:BID_144_MadCommanderFemale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "8058d9c7-72a1-4029-a567-c54b53fc7904": {
+        "templateId": "AthenaBackpack:BID_145_AnimalJacketsMale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [
+            {
+              "channel": "Material",
+              "active": "Mat1",
+              "owned": [
+                "Mat1",
+                "Mat2"
+              ]
+            }
+          ],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "ab4da2e6-9b80-48ba-8469-92b288867448": {
+        "templateId": "AthenaBackpack:BID_146_AnimalJacketsFemale",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [
+            {
+              "channel": "Material",
+              "active": "Mat1",
+              "owned": [
+                "Mat1",
+                "Mat2"
+              ]
+            }
+          ],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "d63e78a1-d81f-43de-8fc1-49067b2a87ce": {
+        "templateId": "AthenaBackpack:BID_147_LilKev",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "700de60e-0783-4eeb-b2f8-42eb0bbc4d4b": {
+        "templateId": "AthenaBackpack:BID_148_RobotRed",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "499b97b8-4549-4671-a3df-1e481785d26a": {
+        "templateId": "AthenaPickaxe:DefaultPickaxe",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "b35aa085-6c45-4b14-85f2-861683bd6705": {
+        "templateId": "AthenaGlider:DefaultGlider",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "19bfb583-b14b-4427-8ec7-2ad787f67ae0": {
+        "templateId": "AthenaDance:EID_DanceMoves",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "73c9911f-8168-4265-906a-98e985ae7089": {
+        "templateId": "AthenaDance:EID_Floss",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "78a82581-2ee2-4954-a378-bbe9040204a9": {
+        "templateId": "AthenaCharacter:CID_001_Athena_Commando_F",
+        "attributes": {
+          "max_level_bonus": 0,
+          "level": 1,
+          "item_seen": true,
+          "seen": true,
+          "xp": 0,
+          "variants": [],
+          "favorite": false
+        },
+        "quantity": 1
+      },
+      "sandbox_loadout": {
+        "templateId": "CosmeticLocker:cosmeticlocker_athena",
+        "attributes": {
+          "locker_slots_data": {
+            "slots": {
+              "Character": {
+                "items": [
+                  ""
+                ],
+                "activeVariants": [
+                  null
+                ]
+              },
+              "Backpack": {
+                "items": [
+                  ""
+                ],
+                "activeVariants": [
+                  null
+                ]
+              },
+              "Pickaxe": {
+                "items": [
+                  "AthenaPickaxe:DefaultPickaxe"
+                ],
+                "activeVariants": [
+                  null
+                ]
+              },
+              "Glider": {
+                "items": [
+                  "AthenaGlider:DefaultGlider"
+                ],
+                "activeVariants": [
+                  null
+                ]
+              },
+              "SkyDiveContrail": {
+                "items": [
+                  ""
+                ],
+                "activeVariants": [
+                  null
+                ]
+              },
+              "MusicPack": {
+                "items": [
+                  ""
+                ],
+                "activeVariants": [
+                  null
+                ]
+              },
+              "LoadingScreen": {
+                "items": [
+                  ""
+                ],
+                "activeVariants": [
+                  null
+                ]
+              },
+              "Dance": {
+                "items": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              "ItemWrap": {
+                "items": [
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  "",
+                  ""
+                ],
+                "activeVariants": [
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null,
+                  null
+                ]
+              }
+            }
+          },
+          "use_count": 0,
+          "banner_icon_template": "StandardBanner15",
+          "banner_color_template": "DefaultColor15",
+          "locker_name": "Locker",
+          "item_seen": true,
+          "seen": true,
+          "favorite": false
+        },
+        "quantity": 1
+      }
+    },
+    "stats": {
+      "attributes": {
+        "season_num": 1,
+        "season_update": 0,
+        "book_level": 1,
+        "book_xp": 0,
+        "book_purchased": false,
+        "level": 1,
+        "xp": 0,
+        "accountLevel": 1,
+        "lifetime_wins": 0,
+        "battlestars": 0,
+        "battlestars_season_total": 0,
+        "style_points": 0,
+        "purchased_bp_offers": [],
+        "rested_xp": 0,
+        "rested_xp_mult": 1,
+        "rested_xp_overflow": 0,
+        "rested_xp_exchange": 1,
+        "rested_xp_cumulative": 0,
+        "favorite_character": "",
+        "favorite_backpack": "",
+        "favorite_pickaxe": "AthenaPickaxe:DefaultPickaxe",
+        "favorite_glider": "AthenaGlider:DefaultGlider",
+        "favorite_skydivecontrail": "",
+        "favorite_musicpack": "",
+        "favorite_loadingscreen": "",
+        "favorite_hat": "",
+        "favorite_victorypose": "",
+        "favorite_consumableemote": "",
+        "favorite_callingcard": "",
+        "favorite_battlebus": "",
+        "favorite_mapmarker": "",
+        "favorite_vehicledeco": "",
+        "favorite_spray": [],
+        "favorite_dance": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "favorite_itemwraps": [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "banner_icon": "StandardBanner15",
+        "banner_color": "DefaultColor15",
+        "mfa_reward_claimed": false,
+        "quest_manager": {
+          "dailyLoginInterval": "2026-10-23T12:50:21.501Z",
+          "dailyQuestRerolls": 1,
+          "questPoolStats": {}
+        },
+        "daily_rewards": {},
+        "past_seasons": [],
+        "season_match_boost": 0,
+        "season_friend_match_boost": 0,
+        "inventory_limit_bonus": 0,
+        "last_applied_loadout": "sandbox_loadout",
+        "active_loadout_index": 0,
+        "loadouts": [
+          "sandbox_loadout"
+        ],
+        "loadout_presets": {},
+        "pinned_quest": "",
+        "party_assist_quest": ""
+      }
+    }
+  }
+}
