@@ -1,106 +1,95 @@
-import { Hono } from "hono";
+import { Hono, type Context } from "hono";
+import { engineSections, gameSections, xmppEndpoint } from "../hotfix/sections";
+import { reachableHost } from "../core/address";
 import fs from "fs";
 import path from "path";
+import { atLeast } from "../core/build";
+import { errors } from "../core/errors";
+import { sha1, sha256 } from "../core/ids";
+import { requireAccountAccess } from "../middleware/auth";
 import { store } from "../storage/store";
-import { sha1, sha256 } from "../utils/funcs";
-import { errorResponse } from "../utils/error";
-import { shouldDisableEncryption } from "../data/version-compat";
+import { logger } from "../utils/logger";
 
 const app = new Hono();
-const CLOUD_DIR = path.join(import.meta.dir, "../../data/cloudstorage");
 
-function ensureDir() { if (!fs.existsSync(CLOUD_DIR)) fs.mkdirSync(CLOUD_DIR, { recursive: true }); }
+const SYSTEM_DIRECTORY = path.resolve(import.meta.dir, "../../data/cloudstorage");
+const ENCRYPTION_OFF = "\n[WindowsClient]\nnet.AllowEncryption=0\n";
 
-type SystemFileEntry = { uniqueFilename: string; filename: string; hash: string; hash256: string; length: number; contentType: string; uploaded: string; storageType: string; storageIds: Record<string, never>; doNotCache: boolean };
-let systemCache: { entries: SystemFileEntry[]; contents: Map<string, string>; mtimes: Map<string, number> } | null = null;
-
-function buildSystemCache() {
-  ensureDir();
-  const entries: SystemFileEntry[] = [];
-  const contents = new Map<string, string>();
-  const mtimes = new Map<string, number>();
-  for (const file of fs.readdirSync(CLOUD_DIR).filter((f) => f.endsWith(".ini"))) {
-    const filePath = path.join(CLOUD_DIR, file);
-    const stat = fs.statSync(filePath);
-    const content = fs.readFileSync(filePath);
-    contents.set(file, content.toString("utf-8"));
-    mtimes.set(file, stat.mtimeMs);
-    entries.push({ uniqueFilename: file, filename: file, hash: sha1(content), hash256: sha256(content), length: content.length, contentType: "application/octet-stream", uploaded: stat.mtime.toISOString(), storageType: "S3", storageIds: {}, doNotCache: true });
-  }
-  systemCache = { entries, contents, mtimes };
-  return systemCache;
+function fileEntry(filename: string, content: Buffer, uploaded: string, doNotCache: boolean) {
+  return {
+    uniqueFilename: filename,
+    filename,
+    hash: sha1(content),
+    hash256: sha256(content),
+    length: content.length,
+    contentType: "application/octet-stream",
+    uploaded,
+    storageType: "S3",
+    storageIds: {},
+    doNotCache,
+  };
 }
 
-function getSystemCache() {
-  if (systemCache) {
-    try {
-      const files = fs.readdirSync(CLOUD_DIR).filter((f) => f.endsWith(".ini"));
-      if (files.length === systemCache.entries.length) {
-        let same = true;
-        for (const file of files) {
-          try {
-            const mtime = fs.statSync(path.join(CLOUD_DIR, file)).mtimeMs;
-            if (systemCache.mtimes.get(file) !== mtime) { same = false; break; }
-          } catch { same = false; break; }
-        }
-        if (same) return systemCache;
-      }
-    } catch {}
-  }
-  return buildSystemCache();
+function systemFiles(): string[] {
+  if (!fs.existsSync(SYSTEM_DIRECTORY)) return [];
+  return fs.readdirSync(SYSTEM_DIRECTORY).filter((file) => file.toLowerCase().endsWith(".ini"));
 }
 
-function getSystemFiles() {
-  return getSystemCache().entries;
+function systemFile(c: Context, file: string): Buffer {
+  const build = c.get("build");
+  let content = fs.readFileSync(path.join(SYSTEM_DIRECTORY, file), "utf8");
+  const name = file.toLowerCase();
+  if (name === "defaultengine.ini") content += `\r\n${engineSections(build, reachableHost(c))}`;
+  if (name === "defaultgame.ini") content += `\r\n${gameSections(build)}`;
+  if (atLeast(build, 23)) content += ENCRYPTION_OFF;
+  return Buffer.from(content, "utf8");
 }
 
-app.get("/fortnite/api/cloudstorage/system", (c) => c.json(getSystemFiles()));
+app.get("/fortnite/api/cloudstorage/system", (c) => {
+  return c.json(systemFiles().map((file) => {
+    const filePath = path.join(SYSTEM_DIRECTORY, file);
+    return fileEntry(file, systemFile(c, file), fs.statSync(filePath).mtime.toISOString(), true);
+  }));
+});
 
-app.get("/fortnite/api/cloudstorage/system/config", (c) => c.json({ sandboxes: [], disableCloudstorage: false }));
+app.get("/fortnite/api/cloudstorage/system/config", (c) => c.json({ lastUpdated: new Date().toISOString(), disableV2: true, isAuthenticated: true, enumerateFilesPath: "/api/cloudstorage/system", enableMigration: false, enableWrites: false, epicAppName: "Live", transports: {} }));
 
 app.get("/fortnite/api/cloudstorage/system/:file", (c) => {
   const file = c.req.param("file");
-  const cache = getSystemCache();
-  const cached = cache.contents.get(file);
-  if (cached !== undefined) {
-    let content = cached;
-    const version = c.get("version") as { season: number; build: number } | undefined;
-    if (version && shouldDisableEncryption(version.build)) content += "\n[WindowsClient]\nnet.AllowEncryption=0\n";
-    return c.body(content, 200, { "Content-Type": "application/octet-stream" });
-  }
-  ensureDir();
-  const filePath = path.join(CLOUD_DIR, file);
-  if (!fs.existsSync(filePath)) return c.json(errorResponse("com.epicgames.cloudstorage", "errors.com.epicgames.cloudstorage.file_not_found", "File not found"), 404);
-  let content = fs.readFileSync(filePath, "utf-8");
-  const version = c.get("version") as { season: number; build: number } | undefined;
-  if (version && shouldDisableEncryption(version.build)) content += "\n[WindowsClient]\nnet.AllowEncryption=0\n";
-  return c.body(content, 200, { "Content-Type": "application/octet-stream" });
+  if (!systemFiles().includes(file)) throw errors.notFound();
+  if (file.toLowerCase() === "defaultengine.ini") logger.xmpp("Sent XMPP address", `${xmppEndpoint(c.get("build"), reachableHost(c))} to ${c.get("build").version}`);
+  return c.body(new Uint8Array(systemFile(c, file)), 200, { "Content-Type": "application/octet-stream" });
 });
 
 app.get("/fortnite/api/cloudstorage/user/:accountId", (c) => {
   const accountId = c.req.param("accountId");
-  const files = store.listUserFiles(accountId);
-  return c.json(files.map((f) => ({ uniqueFilename: f.filename, filename: f.filename, hash: sha1(f.content), hash256: sha256(f.content), length: f.content.length, contentType: "application/octet-stream", uploaded: f.uploaded, storageType: "S3", storageIds: {}, doNotCache: false })));
+  const denied = requireAccountAccess(c, accountId);
+  if (denied) return denied;
+  return c.json(store.listUserFiles(accountId).map((file) => fileEntry(file.filename, file.content, file.uploaded, false)));
 });
 
 app.get("/fortnite/api/cloudstorage/user/:accountId/:file", (c) => {
   const accountId = c.req.param("accountId");
-  const file = c.req.param("file");
-  const stored = store.getUserFile(accountId, file);
-  if (!stored) return c.json(errorResponse("com.epicgames.cloudstorage", "errors.com.epicgames.cloudstorage.file_not_found", "File not found"), 404);
+  const denied = requireAccountAccess(c, accountId);
+  if (denied) return denied;
+  const stored = store.getUserFile(accountId, c.req.param("file"));
+  if (!stored) return c.body(null, 204);
   return c.body(new Uint8Array(stored.content), 200, { "Content-Type": "application/octet-stream" });
 });
 
 app.put("/fortnite/api/cloudstorage/user/:accountId/:file", async (c) => {
   const accountId = c.req.param("accountId");
-  const file = c.req.param("file");
-  const body = await c.req.arrayBuffer();
-  store.saveUserFile(accountId, file, Buffer.from(body));
+  const denied = requireAccountAccess(c, accountId);
+  if (denied) return denied;
+  store.saveUserFile(accountId, c.req.param("file"), Buffer.from(await c.req.arrayBuffer()));
   return c.body(null, 204);
 });
 
 app.delete("/fortnite/api/cloudstorage/user/:accountId/:file", (c) => {
-  store.deleteUserFile(c.req.param("accountId"), c.req.param("file"));
+  const accountId = c.req.param("accountId");
+  const denied = requireAccountAccess(c, accountId);
+  if (denied) return denied;
+  store.deleteUserFile(accountId, c.req.param("file"));
   return c.body(null, 204);
 });
 

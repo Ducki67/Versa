@@ -1,0 +1,67 @@
+{
+  "loginMessage": {
+    "title": "{name}",
+    "body": "Welcome to {name}!"
+  },
+  "battleRoyale": [
+    {
+      "title": "Welcome to {name}",
+      "body": "A universal Fortnite backend base written in TypeScript. Have fun!",
+      "image": "",
+      "adspace": "NEW"
+    },
+    {
+      "title": "Item Shop",
+      "body": "The Item Shop changes every day at 00:00 UTC.",
+      "image": "",
+      "adspace": ""
+    },
+    {
+      "title": "Battle Pass",
+      "body": "Buy the Battle Pass and tiers with V-Bucks from the Store tab.",
+      "image": "",
+      "adspace": ""
+    }
+  ],
+  "creative": [
+    {
+      "title": "Creative",
+      "body": "Creative is experimental on {name}.",
+      "image": "",
+      "adspace": "BETA"
+    },
+    {
+      "title": "Build anything",
+      "body": "Your island, your rules.",
+      "image": "",
+      "adspace": ""
+    },
+    {
+      "title": "Play with friends",
+      "body": "Invite your friends to your island.",
+      "image": "",
+      "adspace": ""
+    }
+  ],
+  "emergency": [
+    {
+      "title": "{name} Backend",
+      "body": "Created by Ducki67. Source code: https://github.com/Ducki67/Versa",
+      "hidden": true
+    }
+  ],
+  "modeSelect": {
+    "battleRoyale": {
+      "title": "PvP",
+      "body": "100 player PvP battle royale."
+    },
+    "creative": {
+      "title": "Creative",
+      "body": "Creative is experimental!!."
+    },
+    "saveTheWorld": {
+      "title": "Co-op PvE",
+      "body": "Save the World is not supported!"
+    }
+  }
+}

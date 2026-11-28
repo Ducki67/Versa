@@ -2,8 +2,8 @@ import { Hono } from "hono";
 import bcrypt from "bcrypt";
 import { store } from "../storage/store";
 import { createToken, extractBearerToken, decodeToken } from "../middleware/auth";
-import { errorResponse } from "../utils/error";
-import { makeID, generateExchangeCode } from "../utils/funcs";
+import { errorResponse } from "../core/errors";
+import { newId, randomHex } from "../core/ids";
 
 const app = new Hono();
 const exchangeCodes = new Map<string, { accountId: string; clientId: string; expiresAt: number }>();
@@ -26,7 +26,6 @@ const CLIENT_NAMES: Record<string, string> = {
 
 async function handleToken(c: any) {
   let clientId = "fortnitePCGameClient";
-  let clientSecret = "";
   const authHeader = c.req.header("authorization") || "";
   if (authHeader.toLowerCase().startsWith("basic ")) {
     try {
@@ -34,7 +33,6 @@ async function handleToken(c: any) {
       const colonIdx = decoded.indexOf(":");
       if (colonIdx !== -1) {
         clientId = decoded.slice(0, colonIdx) || clientId;
-        clientSecret = decoded.slice(colonIdx + 1) || "";
       }
     } catch {}
   }
@@ -54,11 +52,11 @@ async function handleToken(c: any) {
   let accountId = "";
   let displayName = CLIENT_NAMES[clientId] || clientId;
   let authMethod = "client_credentials";
-  const deviceId = (body.device_id as string) || makeID();
+  const deviceId = (body.device_id as string) || newId();
 
   switch (grantType) {
     case "client_credentials": {
-      accountId = makeID();
+      accountId = newId();
       displayName = CLIENT_NAMES[clientId] || clientId;
       authMethod = "client_credentials";
       break;
@@ -112,11 +110,9 @@ async function handleToken(c: any) {
       const devAccountId = body.account_id as string;
       if (!devId || !devAccountId) return c.json(errorResponse("com.epicgames.account", "errors.com.epicgames.account.oauth.device_auth_missing", "Device auth missing"), 400);
       const user = store.getAccount(devAccountId);
-      if (!user) {
-        accountId = devAccountId;
-        displayName = "Device User";
-        authMethod = "device_auth";
-        break;
+      const device = user ? store.getDeviceAuth(user.accountId, devId) : null;
+      if (!user || !device || device.secret !== String(body.secret ?? "")) {
+        return c.json(errorResponse("com.epicgames.account", "errors.com.epicgames.account.invalid_account_credentials", "Sorry the account credentials you are using are invalid", 18031), 400);
       }
       accountId = user.accountId;
       displayName = user.displayName;
@@ -140,7 +136,7 @@ async function handleToken(c: any) {
       break;
     }
     default:
-      accountId = makeID();
+      accountId = newId();
       displayName = CLIENT_NAMES[clientId] || clientId;
       authMethod = grantType || "client_credentials";
       break;
@@ -211,7 +207,7 @@ app.get("/account/api/oauth/exchange", async (c) => {
   if (!rawToken) return c.json(errorResponse("com.epicgames.account", "errors.com.epicgames.account.authorization_token_missing", "Token missing"), 401);
   const decoded = decodeToken(rawToken);
   if (!decoded) return c.json(errorResponse("com.epicgames.account", "errors.com.epicgames.account.authorization_token_invalid", "Invalid token"), 401);
-  const code = generateExchangeCode();
+  const code = randomHex(16);
   exchangeCodes.set(code, { accountId: decoded.sub, clientId: decoded.clid, expiresAt: Date.now() + 300000 });
   return c.json({ code, expiresInSeconds: 300, creatingClientId: decoded.clid });
 });
@@ -232,7 +228,7 @@ app.get("/id/api/redirect", (c) => {
   const clientId = c.req.query("clientId") || "fortnitePCGameClient";
   const accountId = c.req.query("account_id");
   if (!accountId) return c.text("Missing account_id", 400);
-  const code = generateExchangeCode();
+  const code = randomHex(16);
   exchangeCodes.set(code, { accountId, clientId, expiresAt: Date.now() + 300000 });
   return c.redirect(`${c.req.query("redirectUrl") || "https://www.epicgames.com/id/api/redirect"}?code=${code}`);
 });
@@ -249,7 +245,7 @@ app.post("/account/api/public/account/:accountId/device-auth", async (c) => {
   const accountId = c.req.param("accountId");
   const user = store.getAccount(accountId);
   if (!user) return c.json(errorResponse("com.epicgames.account", "errors.com.epicgames.account.not_found", "Account not found"), 404);
-  const device = { deviceId: makeID().replace(/-/g, ""), accountId, secret: generateExchangeCode(), created: new Date().toISOString(), lastAccess: new Date().toISOString() };
+  const device = { deviceId: newId(), accountId, secret: randomHex(16), created: new Date().toISOString(), lastAccess: new Date().toISOString() };
   store.saveDeviceAuth(device);
   return c.json(device);
 });
@@ -258,7 +254,7 @@ app.post("/account/api/public/account/:accountId/deviceAuth", async (c) => {
   const accountId = c.req.param("accountId");
   const user = store.getAccount(accountId);
   if (!user) return c.json(errorResponse("com.epicgames.account", "errors.com.epicgames.account.not_found", "Account not found"), 404);
-  const device = { deviceId: makeID().replace(/-/g, ""), accountId, secret: generateExchangeCode(), created: new Date().toISOString(), lastAccess: new Date().toISOString() };
+  const device = { deviceId: newId(), accountId, secret: randomHex(16), created: new Date().toISOString(), lastAccess: new Date().toISOString() };
   store.saveDeviceAuth(device);
   return c.json({ accountId, deviceId: device.deviceId, secret: device.secret });
 });

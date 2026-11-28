@@ -1,4 +1,4 @@
-import { makeID, timeAsISO } from "../utils/funcs";
+import { newId, nowIso } from "../core/ids";
 import { sendToAccount } from "../xmpp/server";
 import { store } from "../storage/store";
 
@@ -54,7 +54,7 @@ function memberIds(party: Party): string[] {
 
 function bump(party: Party): Party {
   party.revision += 1;
-  party.updatedAt = timeAsISO();
+  party.updatedAt = nowIso();
   return party;
 }
 
@@ -103,10 +103,10 @@ export const partyService = {
       const old = parties.get(existing);
       if (old) this.leaveParty(existing, ownerId);
     }
-    const now = timeAsISO();
+    const now = nowIso();
     const connection = joinInfo?.connection as Record<string, unknown> | undefined;
     const party: Party = {
-      id: makeID().replace(/-/g, "").toUpperCase(),
+      id: newId().toUpperCase(),
       config: { joinability: "OPEN", discoverability: "ALL", maxSize: 16, ...(config || {}) },
       meta: meta || {},
       members: [{ accountId: ownerId, role: "CAPTAIN", meta: {}, joinedAt: now, connectionId: String(connection?.id || `${ownerId}@prod`) }],
@@ -130,7 +130,7 @@ export const partyService = {
     const oldParty = memberParty.get(accountId);
     if (oldParty && oldParty !== partyId) this.leaveParty(oldParty, accountId);
     const connection = joinInfo?.connection as Record<string, unknown> | undefined;
-    party.members.push({ accountId, role: "MEMBER", meta: (meta || {}) as Record<string, string>, joinedAt: timeAsISO(), connectionId: String(connection?.id || `${accountId}@prod`) });
+    party.members.push({ accountId, role: "MEMBER", meta: (meta || {}) as Record<string, string>, joinedAt: nowIso(), connectionId: String(connection?.id || `${accountId}@prod`) });
     party.invites = party.invites.filter((i) => i.inviteeId !== accountId);
     memberParty.set(accountId, partyId);
     bump(party);
@@ -200,12 +200,12 @@ export const partyService = {
   invite(partyId: string, inviterId: string, inviteeId: string, sendPing: boolean): PartyInvite | null {
     const party = parties.get(partyId);
     if (!party) return null;
-    const invite: PartyInvite = { partyId, inviterId, inviteeId, sentAt: timeAsISO() };
+    const invite: PartyInvite = { partyId, inviterId, inviteeId, sentAt: nowIso() };
     party.invites = party.invites.filter((i) => i.inviteeId !== inviteeId);
     party.invites.push(invite);
     sendToAccount(inviteeId, JSON.stringify({ type: "com.epicgames.party.invitation", partyId, inviterId, inviterDn: displayNameOf(inviterId), inviteeId, membersCount: party.members.length, expires: new Date(Date.now() + 3600000).toISOString() }));
     if (sendPing) {
-      party.pings.push({ pingerId: inviterId, sentAt: timeAsISO() });
+      party.pings.push({ pingerId: inviterId, sentAt: nowIso() });
       sendToAccount(inviteeId, JSON.stringify({ type: "com.epicgames.party.ping", partyId, pingerId: inviterId }));
     }
     return invite;
@@ -226,7 +226,7 @@ export const partyService = {
   ping(partyId: string, pingerId: string): boolean {
     const party = parties.get(partyId);
     if (!party) return false;
-    party.pings.push({ pingerId, sentAt: timeAsISO() });
+    party.pings.push({ pingerId, sentAt: nowIso() });
     notify(memberIds(party), { type: "com.epicgames.party.ping", partyId, pingerId }, pingerId);
     return true;
   },

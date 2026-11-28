@@ -1,113 +1,49 @@
 import { Hono } from "hono";
-import { parseVersion } from "../data/version-compat";
-import { getLobbyBgForBuild } from "../data/lobby-backgrounds";
-import { getCatalogSummary } from "../services/catalog";
+import { nowIso } from "../core/ids";
+import { rotationEnd } from "../shop/layout";
+import { activeEventFlags, seasonTemplateId } from "../timeline/events";
 
 const app = new Hono();
 
+const SINCE = "2020-01-01T00:00:00.000Z";
+const UNTIL = "9999-01-01T00:00:00.000Z";
+
 app.get("/fortnite/api/calendar/v1/timeline", (c) => {
-  const version = c.get("version") as ReturnType<typeof parseVersion> | undefined;
-  const season = version?.season || 1;
-  const build = version?.build || 1;
-  const catalog = getCatalogSummary();
-  const seasonTemplateId = season < 2 ? `AthenaSeason:AthenaSeason${String(season).padStart(2, "0")}` : `AthenaSeason:athenaseason${season}`;
-  const validFrom = catalog.activationDate;
-  const cacheExpire = catalog.expirationDate;
-  const calendarInfo = {
-    week: 1,
-    season,
-    seasonNumber: season,
-    build,
-    platform: version?.platform || "Windows",
-    catalogId: catalog.catalogId,
-  };
-  const clientState = {
-    activeStorefronts: [],
-    eventNamedWeights: {},
-    activeEvents: [],
-    seasonNumber: season,
-    seasonTemplateId,
-    matchXpBonusPoints: 0,
-    eventPunchCardTemplateId: "",
-    seasonBegin: cacheExpire,
-    seasonEnd: cacheExpire,
-    seasonDisplayedEnd: cacheExpire,
-    weeklyStoreEnd: cacheExpire,
-    stwEventStoreEnd: cacheExpire,
-    stwWeeklyStoreEnd: cacheExpire,
-    dailyStoreEnd: cacheExpire,
-    eventFlags: [`Season${season}`, `LobbySeason${season}`],
-    calendarInfo,
-    storefront: {
-      catalogId: catalog.catalogId,
-      expiration: cacheExpire,
-      storefronts: catalog.storefronts,
-    },
-  };
+  const build = c.get("build");
+  const storeEnd = rotationEnd();
+  const activeEvents = activeEventFlags(build).map((eventType) => ({ eventType, activeUntil: UNTIL, activeSince: SINCE }));
 
   return c.json({
     channels: {
-      "standalone-store": {},
-      "client-matchmaking": {},
-      "tk-daily-quests": {
-        states: [{ validFrom, activeEvents: [], state: {} }],
-        cacheExpire,
-      },
-      tk: {},
-      "featured-islands": {},
-      "community-votes": {},
-      stw: {
-        states: [{ validFrom, activeEvents: [], state: { calendarInfo } }],
-        cacheExpire,
-      },
-      "stw-dev": {
-        states: [{ validFrom, activeEvents: [], state: { calendarInfo } }],
-        cacheExpire,
-      },
-      "common-core": {
-        states: [{ validFrom, activeEvents: [], state: { calendarInfo } }],
-        cacheExpire,
-      },
+      "client-matchmaking": { states: [], cacheExpire: UNTIL },
       "client-events": {
         states: [
           {
-            validFrom,
-            activeEvents: [
-              {
-                eventType: `EventFlag.LobbySeason${season}`,
-                activeUntil: cacheExpire,
-                activeSince: validFrom,
-              },
-            ],
-            state: clientState,
+            validFrom: SINCE,
+            activeEvents,
+            state: {
+              activeStorefronts: [],
+              eventNamedWeights: {},
+              seasonNumber: build.season,
+              seasonTemplateId: seasonTemplateId(build),
+              matchXpBonusPoints: 0,
+              seasonBegin: SINCE,
+              seasonEnd: UNTIL,
+              seasonDisplayedEnd: UNTIL,
+              weeklyStoreEnd: storeEnd,
+              stwEventStoreEnd: UNTIL,
+              stwWeeklyStoreEnd: UNTIL,
+              sectionStoreEnds: { Featured: storeEnd, Daily: storeEnd },
+              dailyStoreEnd: storeEnd,
+            },
           },
         ],
-        cacheExpire,
+        cacheExpire: storeEnd,
       },
     },
-    events: [],
-    cacheIntervalMins: 99999,
-    currentTime: new Date().toISOString(),
-    posixTimestamps: true,
-  });
-});
-
-app.get("/fortnite/api/game/v2/lobby-seasons", (c) => {
-  const version = c.get("version") as ReturnType<typeof parseVersion> | undefined;
-  const build = version?.build || 1;
-  const season = version?.season || 1;
-  const bg = getLobbyBgForBuild(build);
-  const catalog = getCatalogSummary();
-  return c.json({
-    currentSeason: season,
-    seasonNumber: season,
-    build,
-    platform: version?.platform || "Windows",
-    lobbyBg: bg.templateId,
-    lobbyBackground: bg.resourcePath,
-    catalogId: catalog.catalogId,
-    activeDate: catalog.activationDate,
-    expirationDate: catalog.expirationDate,
+    eventsTimeOffsetHrs: 0,
+    cacheIntervalMins: 10,
+    currentTime: nowIso(),
   });
 });
 

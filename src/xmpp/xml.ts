@@ -221,6 +221,16 @@ export function xml(element: XmlElement): string {
   return `<${element.name}${attrs}>${inner}</${element.name}>`;
 }
 
+export function serialize(node: XmlNode, overrides: Record<string, string | undefined> = {}): string {
+  const attributes: Record<string, string | undefined> = { ...node.attributes, ...overrides };
+  const attrs = Object.entries(attributes)
+    .filter((entry): entry is [string, string] => entry[1] !== undefined)
+    .map(([key, value]) => ` ${key}="${escapeAttr(value)}"`)
+    .join("");
+  const inner = node.children.map((child) => serialize(child)).join("") + (node.content ? escapeText(node.content) : "");
+  return inner ? `<${node.name}${attrs}>${inner}</${node.name}>` : `<${node.name}${attrs}/>`;
+}
+
 export function isJSON(value: string | undefined): boolean {
   if (!value) return false;
   try {

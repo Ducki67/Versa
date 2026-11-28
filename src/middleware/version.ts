@@ -1,10 +1,9 @@
-import { Context, Next } from "hono";
-import { resolveVersion } from "../core/version";
+import type { Context, Next } from "hono";
+import { parseBuild } from "../core/build";
 
-export async function versionCheck(c: Context, next: Next) {
-  const userAgent = c.req.header("user-agent") || "";
-  const version = resolveVersion(userAgent);
-  c.set("version", version);
+export async function detectBuild(c: Context, next: Next) {
+  const userAgent = c.req.header("user-agent") ?? "";
   c.set("userAgent", userAgent);
+  c.set("build", parseBuild(userAgent));
   await next();
 }

@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import { social } from "../services/social";
-import { errorResponse } from "../utils/error";
+import { errorResponse } from "../core/errors";
 
 const app = new Hono();
 

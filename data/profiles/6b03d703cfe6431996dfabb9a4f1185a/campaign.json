@@ -1,44 +1,57 @@
 {
   "accountId": "6b03d703cfe6431996dfabb9a4f1185a",
   "profileId": "campaign",
-  "rvn": 33,
-  "commandRevision": 32,
+  "rvn": 13,
+  "commandRevision": 12,
   "data": {
-    "created": "2026-10-23T12:38:49.138Z",
+    "created": "2026-11-09T19:59:10.075Z",
     "wipeNumber": 1,
     "version": "versa_v1",
     "items": {
-      "296e36c5-6694-4c31-b736-e919c9373754": {
-        "templateId": "Expedition:expedition_air_supplyrun_long_t03",
+      "17ffb22b-5415-4ce2-ae55-9d39edb5b6cf": {
+        "templateId": "Expedition:expedition_sea_survivorscouting_short_t01",
         "attributes": {
-          "expedition_expiration_start_time": "2026-10-23T12:38:49.138Z",
-          "expedition_expiration_end_time": "2026-10-23T16:38:49.138Z",
+          "expedition_expiration_start_time": "2026-11-09T19:59:10.076Z",
+          "expedition_expiration_end_time": "2026-11-09T21:29:10.076Z",
           "expedition_criteria": [],
           "level": 1,
-          "expedition_max_target_power": 200,
-          "expedition_min_target_power": 23,
-          "expedition_slot_id": "expedition.generation.air.t03_1"
+          "expedition_max_target_power": 120,
+          "expedition_min_target_power": 6,
+          "expedition_slot_id": "expedition.generation.sea.t01_0"
         },
         "quantity": 1
       },
-      "6c31335e-e30d-4715-8a74-3a1b1d508b93": {
-        "templateId": "Expedition:expedition_survivorscouting_long_t03",
+      "5cc97125-f0c7-4214-9c85-61af64288fa6": {
+        "templateId": "Expedition:expedition_air_survivorscouting_long_t02",
         "attributes": {
-          "expedition_expiration_start_time": "2026-10-23T12:38:49.138Z",
-          "expedition_expiration_end_time": "2026-10-23T16:38:49.138Z",
+          "expedition_expiration_start_time": "2026-11-09T19:59:10.076Z",
+          "expedition_expiration_end_time": "2026-11-09T22:29:10.076Z",
           "expedition_criteria": [],
           "level": 1,
-          "expedition_max_target_power": 200,
-          "expedition_min_target_power": 23,
-          "expedition_slot_id": "expedition.generation.land.t03_1"
+          "expedition_max_target_power": 160,
+          "expedition_min_target_power": 15,
+          "expedition_slot_id": "expedition.generation.air.t02_0"
         },
         "quantity": 1
       },
-      "2ecd0089-bff9-48a6-be8e-8ba1f528b5f0": {
+      "cc4f6e98-ae0a-4343-a159-9d7c66dfd270": {
+        "templateId": "Expedition:expedition_sea_supplyrun_short_t01",
+        "attributes": {
+          "expedition_expiration_start_time": "2026-11-09T19:59:10.076Z",
+          "expedition_expiration_end_time": "2026-11-09T21:29:10.076Z",
+          "expedition_criteria": [],
+          "level": 1,
+          "expedition_max_target_power": 120,
+          "expedition_min_target_power": 6,
+          "expedition_slot_id": "expedition.generation.sea.t01_1"
+        },
+        "quantity": 1
+      },
+      "204950fd-0b96-4a63-bf50-772007f72bc9": {
         "templateId": "Expedition:expedition_air_supplyrun_long_t02",
         "attributes": {
-          "expedition_expiration_start_time": "2026-10-23T12:38:49.138Z",
-          "expedition_expiration_end_time": "2026-10-23T15:08:49.138Z",
+          "expedition_expiration_start_time": "2026-11-09T19:59:10.076Z",
+          "expedition_expiration_end_time": "2026-11-09T22:29:10.076Z",
           "expedition_criteria": [],
           "level": 1,
           "expedition_max_target_power": 160,
@@ -47,42 +60,29 @@
         },
         "quantity": 1
       },
-      "180828b7-97bb-4fe3-a804-cb7fc25c02ce": {
-        "templateId": "Expedition:expedition_sea_supplyrun_medium_t02",
+      "233de219-2f53-4629-9e0f-78b9486e5c61": {
+        "templateId": "Expedition:expedition_sea_supplyrun_long_t04",
         "attributes": {
-          "expedition_expiration_start_time": "2026-10-23T12:38:49.138Z",
-          "expedition_expiration_end_time": "2026-10-23T15:08:49.138Z",
+          "expedition_expiration_start_time": "2026-11-09T19:59:10.076Z",
+          "expedition_expiration_end_time": "2026-11-10T01:59:10.076Z",
           "expedition_criteria": [],
           "level": 1,
-          "expedition_max_target_power": 160,
-          "expedition_min_target_power": 15,
-          "expedition_slot_id": "expedition.generation.sea.t02_0"
+          "expedition_max_target_power": 240,
+          "expedition_min_target_power": 34,
+          "expedition_slot_id": "expedition.generation.sea.t04_0"
         },
         "quantity": 1
       },
-      "6f54f6c4-d1f9-4417-9243-de2fcce20be8": {
-        "templateId": "Expedition:expedition_sea_supplyrun_long_t03",
+      "a8658276-8be8-4312-ba7c-570544751890": {
+        "templateId": "Expedition:expedition_air_supplyrun_long_t04",
         "attributes": {
-          "expedition_expiration_start_time": "2026-10-23T12:38:49.138Z",
-          "expedition_expiration_end_time": "2026-10-23T16:38:49.138Z",
+          "expedition_expiration_start_time": "2026-11-09T19:59:10.076Z",
+          "expedition_expiration_end_time": "2026-11-10T01:59:10.076Z",
           "expedition_criteria": [],
           "level": 1,
-          "expedition_max_target_power": 200,
-          "expedition_min_target_power": 23,
-          "expedition_slot_id": "expedition.generation.sea.t03_0"
-        },
-        "quantity": 1
-      },
-      "ebf7acde-0ae1-46c4-a61e-5a42e20ac240": {
-        "templateId": "Expedition:expedition_supplyrun_short_t01",
-        "attributes": {
-          "expedition_expiration_start_time": "2026-10-23T14:09:33.124Z",
-          "expedition_expiration_end_time": "2026-10-23T15:39:33.124Z",
-          "expedition_criteria": [],
-          "level": 1,
-          "expedition_max_target_power": 120,
-          "expedition_min_target_power": 6,
-          "expedition_slot_id": "expedition.generation.land.t01_0"
+          "expedition_max_target_power": 240,
+          "expedition_min_target_power": 34,
+          "expedition_slot_id": "expedition.generation.air.t04_1"
         },
         "quantity": 1
       }

@@ -1,0 +1,57 @@
+export interface ShopEntry {
+  templateId: string;
+  price: number;
+  season: number;
+  featured?: boolean;
+  bundle?: string[];
+}
+
+export const SHOP_POOL: ShopEntry[] = [
+  { templateId: "AthenaCharacter:CID_009_Athena_Commando_M", price: 800, season: 1 },
+  { templateId: "AthenaCharacter:CID_010_Athena_Commando_M", price: 800, season: 1 },
+  { templateId: "AthenaCharacter:CID_011_Athena_Commando_M", price: 800, season: 1 },
+  { templateId: "AthenaCharacter:CID_012_Athena_Commando_M", price: 800, season: 1 },
+  { templateId: "AthenaCharacter:CID_013_Athena_Commando_F", price: 800, season: 1 },
+  { templateId: "AthenaCharacter:CID_014_Athena_Commando_F", price: 800, season: 1 },
+  { templateId: "AthenaCharacter:CID_015_Athena_Commando_F", price: 800, season: 1 },
+  { templateId: "AthenaCharacter:CID_016_Athena_Commando_F", price: 800, season: 1 },
+  { templateId: "AthenaCharacter:CID_017_Athena_Commando_M", price: 1200, season: 1 },
+  { templateId: "AthenaCharacter:CID_018_Athena_Commando_M", price: 1200, season: 1 },
+  { templateId: "AthenaCharacter:CID_019_Athena_Commando_M", price: 1200, season: 1 },
+  { templateId: "AthenaCharacter:CID_020_Athena_Commando_M", price: 1200, season: 1 },
+  { templateId: "AthenaCharacter:CID_021_Athena_Commando_F", price: 1200, season: 1 },
+  { templateId: "AthenaCharacter:CID_022_Athena_Commando_F", price: 1200, season: 1 },
+  { templateId: "AthenaCharacter:CID_023_Athena_Commando_F", price: 1200, season: 1 },
+  { templateId: "AthenaCharacter:CID_024_Athena_Commando_F", price: 1200, season: 1 },
+  { templateId: "AthenaCharacter:CID_025_Athena_Commando_M", price: 1500, season: 1, featured: true },
+  { templateId: "AthenaCharacter:CID_026_Athena_Commando_M", price: 1500, season: 1, featured: true },
+  { templateId: "AthenaCharacter:CID_027_Athena_Commando_F", price: 1500, season: 1, featured: true },
+  { templateId: "AthenaCharacter:CID_028_Athena_Commando_F", price: 1200, season: 1, featured: true },
+  { templateId: "AthenaCharacter:CID_029_Athena_Commando_F_Halloween", price: 1500, season: 1, featured: true },
+  { templateId: "AthenaCharacter:CID_030_Athena_Commando_M_Halloween", price: 1500, season: 1, featured: true },
+  { templateId: "AthenaCharacter:CID_031_Athena_Commando_M_Retro", price: 1200, season: 2 },
+  { templateId: "AthenaCharacter:CID_036_Athena_Commando_M_WinterCamo", price: 1200, season: 2 },
+  { templateId: "AthenaCharacter:CID_037_Athena_Commando_F_WinterCamo", price: 1200, season: 2 },
+  { templateId: "AthenaCharacter:CID_038_Athena_Commando_M_Disco", price: 1200, season: 2 },
+  { templateId: "AthenaCharacter:CID_039_Athena_Commando_F_Disco", price: 1200, season: 2 },
+  { templateId: "AthenaCharacter:CID_045_Athena_Commando_M_HolidaySweater", price: 800, season: 2 },
+  { templateId: "AthenaCharacter:CID_046_Athena_Commando_F_HolidaySweater", price: 800, season: 2 },
+  { templateId: "AthenaCharacter:CID_047_Athena_Commando_F_HolidayReindeer", price: 1500, season: 2, featured: true },
+  { templateId: "AthenaCharacter:CID_048_Athena_Commando_F_HolidayGingerbread", price: 1500, season: 2, featured: true },
+  { templateId: "AthenaCharacter:CID_049_Athena_Commando_M_HolidayGingerbread", price: 1500, season: 2, featured: true },
+  { templateId: "AthenaCharacter:CID_050_Athena_Commando_M_HolidayNutcracker", price: 2000, season: 2, featured: true },
+  { templateId: "AthenaCharacter:CID_051_Athena_Commando_M_HolidayElf", price: 1200, season: 2 },
+  { templateId: "AthenaCharacter:CID_069_Athena_Commando_F_PinkBear", price: 2000, season: 3, featured: true, bundle: ["AthenaBackpack:BID_023_Pinkbear"] },
+  { templateId: "AthenaCharacter:CID_071_Athena_Commando_M_Wukong", price: 2000, season: 3, featured: true, bundle: ["AthenaBackpack:BID_040_Wukong"] },
+  { templateId: "AthenaCharacter:CID_084_Athena_Commando_M_Assassin", price: 1500, season: 3, featured: true },
+  { templateId: "AthenaCharacter:CID_102_Athena_Commando_M_Raven", price: 2000, season: 4, featured: true, bundle: ["AthenaBackpack:BID_036_Raven"] },
+  { templateId: "AthenaPickaxe:Pickaxe_Lockjaw", price: 800, season: 1 },
+  { templateId: "AthenaPickaxe:Pickaxe_ID_011_Medieval", price: 800, season: 2 },
+  { templateId: "AthenaPickaxe:Pickaxe_ID_013_Teslacoil", price: 1200, season: 2 },
+  { templateId: "AthenaGlider:Glider_Warthog", price: 500, season: 1 },
+  { templateId: "AthenaGlider:Glider_ID_004_Disco", price: 1200, season: 2 },
+  { templateId: "AthenaDance:EID_Fresh", price: 500, season: 3 },
+  { templateId: "AthenaDance:EID_TakeTheL", price: 500, season: 3 },
+  { templateId: "AthenaDance:EID_BestMates", price: 500, season: 3 },
+  { templateId: "AthenaDance:EID_Worm", price: 500, season: 3 },
+];

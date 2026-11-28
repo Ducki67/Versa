@@ -1,7 +1,8 @@
-import crypto from "crypto";
 import fs from "fs";
 import path from "path";
+import { DATA_DIR } from "../config";
 import { store } from "../storage/store";
+import { writer } from "../storage/writer";
 
 interface Relation {
   createdAt: string;
@@ -72,7 +73,6 @@ interface Mutation<T> {
   changed: boolean;
 }
 
-const DATA_DIR = path.join(import.meta.dir, "../../data");
 const SOCIAL_FILE = path.join(DATA_DIR, "social.json");
 let mutationTail: Promise<void> = Promise.resolve();
 
@@ -126,7 +126,14 @@ function normalizeUser(value: unknown): SocialUser {
   };
 }
 
+let cachedState: SocialState | undefined;
+
 function readState(): SocialState {
+  cachedState ??= loadState();
+  return cachedState;
+}
+
+function loadState(): SocialState {
   try {
     if (!fs.existsSync(SOCIAL_FILE)) return emptyState();
     const raw = JSON.parse(fs.readFileSync(SOCIAL_FILE, "utf-8")) as unknown;
@@ -143,15 +150,8 @@ function readState(): SocialState {
 }
 
 function writeState(state: SocialState) {
-  fs.mkdirSync(DATA_DIR, { recursive: true });
-  const tempFile = path.join(DATA_DIR, `.social-${process.pid}-${crypto.randomUUID()}.tmp`);
-
-  try {
-    fs.writeFileSync(tempFile, JSON.stringify(state, null, 2), "utf-8");
-    fs.renameSync(tempFile, SOCIAL_FILE);
-  } finally {
-    if (fs.existsSync(tempFile)) fs.unlinkSync(tempFile);
-  }
+  cachedState = state;
+  writer.schedule(SOCIAL_FILE, () => JSON.stringify(state));
 }
 
 function userFor(state: SocialState, accountId: string): SocialUser {
@@ -248,9 +248,37 @@ function entries(
     .sort((left, right) => left.created.localeCompare(right.created) || left.accountId.localeCompare(right.accountId));
 }
 
+export type SocialChangeListener = (accountId: string, otherAccountId: string, result: SocialResult) => void;
+
+const changeListeners = new Set<SocialChangeListener>();
+
+async function mutateRelation(accountId: string, otherAccountId: string, operation: (state: SocialState) => Mutation<SocialResult>): Promise<SocialResult> {
+  const result = await enqueueMutation(operation);
+  if (result.ok) {
+    for (const listener of changeListeners) {
+      try {
+        listener(accountId, otherAccountId, result);
+      } catch {
+        continue;
+      }
+    }
+  }
+  return result;
+}
+
 export const social = {
   hasAccount(accountId: string): boolean {
     return isKnownAccount(accountId);
+  },
+
+  friendIds(accountId: string): string[] {
+    const user = readState().users[accountId];
+    return user ? Object.keys(user.friends) : [];
+  },
+
+  onChange(listener: SocialChangeListener): () => void {
+    changeListeners.add(listener);
+    return () => changeListeners.delete(listener);
   },
 
   async getSummary(accountId: string): Promise<SocialSummary | null> {
@@ -289,7 +317,7 @@ export const social = {
   },
 
   async requestFriend(accountId: string, friendId: string): Promise<SocialResult> {
-    return enqueueMutation((state) => {
+    return mutateRelation(accountId, friendId, (state) => {
       const invalid = validatePair(accountId, friendId);
       if (invalid) return { value: invalid, changed: false };
 
@@ -319,7 +347,7 @@ export const social = {
   },
 
   async acceptFriend(accountId: string, friendId: string): Promise<SocialResult> {
-    return enqueueMutation((state) => {
+    return mutateRelation(accountId, friendId, (state) => {
       const invalid = validatePair(accountId, friendId);
       if (invalid) return { value: invalid, changed: false };
 
@@ -340,7 +368,7 @@ export const social = {
   },
 
   async rejectFriend(accountId: string, friendId: string): Promise<SocialResult> {
-    return enqueueMutation((state) => {
+    return mutateRelation(accountId, friendId, (state) => {
       const invalid = validatePair(accountId, friendId);
       if (invalid) return { value: invalid, changed: false };
 
@@ -356,7 +384,7 @@ export const social = {
   },
 
   async removeFriend(accountId: string, friendId: string): Promise<SocialResult> {
-    return enqueueMutation((state) => {
+    return mutateRelation(accountId, friendId, (state) => {
       const invalid = validatePair(accountId, friendId);
       if (invalid) return { value: invalid, changed: false };
 
@@ -372,7 +400,7 @@ export const social = {
   },
 
   async blockFriend(accountId: string, friendId: string): Promise<SocialResult> {
-    return enqueueMutation((state) => {
+    return mutateRelation(accountId, friendId, (state) => {
       const invalid = validatePair(accountId, friendId);
       if (invalid) return { value: invalid, changed: false };
 
@@ -398,7 +426,7 @@ export const social = {
   },
 
   async unblockFriend(accountId: string, friendId: string): Promise<SocialResult> {
-    return enqueueMutation((state) => {
+    return mutateRelation(accountId, friendId, (state) => {
       const invalid = validatePair(accountId, friendId);
       if (invalid) return { value: invalid, changed: false };
 

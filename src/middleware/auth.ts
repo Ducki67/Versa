@@ -2,7 +2,7 @@ import crypto from "crypto";
 import type { Context, Next } from "hono";
 import jwt from "jsonwebtoken";
 import { store, type AccountData, type TokenData } from "../storage/store";
-import { errorResponse } from "../utils/error";
+import { errorResponse } from "../core/errors";
 
 const signingSecret = process.env.JWT_SECRET?.trim() || crypto.randomBytes(32).toString("hex");
 

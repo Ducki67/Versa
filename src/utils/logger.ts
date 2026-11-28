@@ -67,8 +67,7 @@ type ReqInfo = {
   path: string;
   status: number;
   ms: number;
-  season?: number;
-  build?: number;
+  version?: string;
 };
 
 const SPAM = ["/storefront/v2/catalog", "/datarouter/api/v1/public/data"];
@@ -79,7 +78,7 @@ function shortPath(p: string): string {
 }
 
 export function logRequest(r: ReqInfo) {
-  const ver = r.season ? ` ${c.dim}[s${r.season}${r.build ? ` b${r.build}` : ""}]${c.reset}` : "";
+  const ver = r.version ? ` ${c.dim}[${r.version}]${c.reset}` : "";
   const line = `${ts()} ${statusBadge(r.status)} ${methodBadge(r.method)} ${c.white}${shortPath(r.path)}${c.reset} ${msBadge(r.ms)}${ver}`;
   if (SPAM.some((s) => r.path.includes(s))) console.log(`${c.dim}${line}${c.reset}`);
   else console.log(line);

@@ -1,8 +1,11 @@
 import crypto from "crypto";
 import fs from "fs";
 import path from "path";
+import { DATA_DIR } from "../config";
+import { profileJson } from "./documents";
+import { writeAtomicSync, writer } from "./writer";
 
-const DATA_ROOT = path.resolve(import.meta.dir, "../../data");
+const DATA_ROOT = DATA_DIR;
 
 export interface AccountData {
   accountId: string;
@@ -26,12 +29,50 @@ export interface TokenData {
   expiresAt: string;
 }
 
-export interface ProfileData {
+export interface ProfileItem {
+  templateId: string;
+  attributes: Record<string, unknown>;
+  quantity: number;
+}
+
+export interface ProfileDocument {
+  _id: string;
+  created: string;
+  updated: string;
+  rvn: number;
+  wipeNumber: number;
+  accountId: string;
+  profileId: string;
+  version: string;
+  items: Record<string, ProfileItem>;
+  stats: { attributes: Record<string, unknown> };
+  commandRevision: number;
+}
+
+interface LegacyProfileFile {
   accountId: string;
   profileId: string;
   rvn: number;
   commandRevision: number;
-  data: Record<string, unknown>;
+  data: { created?: string; items?: Record<string, ProfileItem>; stats?: { attributes?: Record<string, unknown> } };
+}
+
+function upgradeProfile(raw: ProfileDocument | LegacyProfileFile): ProfileDocument {
+  if (!("data" in raw)) return raw;
+  const now = new Date().toISOString();
+  return {
+    _id: `${raw.accountId}_${raw.profileId}`,
+    created: raw.data.created ?? now,
+    updated: now,
+    rvn: raw.rvn,
+    wipeNumber: 1,
+    accountId: raw.accountId,
+    profileId: raw.profileId,
+    version: "versa",
+    items: raw.data.items ?? {},
+    stats: { attributes: raw.data.stats?.attributes ?? {} },
+    commandRevision: raw.commandRevision,
+  };
 }
 
 export interface DeviceAuthData {
@@ -66,10 +107,7 @@ function readJson<T>(filePath: string, fallback: T): T {
 }
 
 function writeJson(filePath: string, value: unknown) {
-  ensureDirectory(path.dirname(filePath));
-  const temporaryPath = `${filePath}.${crypto.randomUUID()}.tmp`;
-  fs.writeFileSync(temporaryPath, JSON.stringify(value, null, 2));
-  fs.renameSync(temporaryPath, filePath);
+  writeAtomicSync(filePath, JSON.stringify(value));
 }
 
 function listFiles(directory: string, extension?: string): string[] {
@@ -101,7 +139,9 @@ class Store {
   private readonly emailCache = new Map<string, AccountData>();
   private readonly displayCache = new Map<string, AccountData>();
   private readonly tokenCache = new Map<string, TokenData>();
-  private readonly profileCache = new Map<string, ProfileData>();
+  private readonly profileCache = new Map<string, ProfileDocument>();
+  private readonly progressDirectory = path.join(DATA_ROOT, "progress");
+  private readonly progressCache = new Map<string, unknown>();
   private emailScanDone = false;
 
   private cacheAccount(account: AccountData) {
@@ -201,8 +241,12 @@ class Store {
     }
     this.accountCache.delete(accountId);
     for (const [key, profile] of this.profileCache) {
-      if (profile.accountId === accountId) this.profileCache.delete(key);
+      if (profile.accountId !== accountId) continue;
+      this.profileCache.delete(key);
+      writer.cancel(path.join(this.profilesDirectory, accountId, `${profile.profileId}.json`));
     }
+    this.progressCache.delete(accountId);
+    writer.cancel(path.join(this.progressDirectory, `${accountId}.json`));
     removeFile(path.join(this.accountsDirectory, `${accountId}.json`));
     this.deleteAccountTokens(accountId);
     removeFile(path.join(this.deviceAuthDirectory, `${accountId}.json`));
@@ -250,27 +294,40 @@ class Store {
     }
   }
 
-  getProfile(accountId: string, profileId: string): ProfileData | null {
+  getProfile(accountId: string, profileId: string): ProfileDocument | null {
     if (!validSegment(accountId) || !validSegment(profileId)) return null;
     const key = `${accountId}:${profileId}`;
     const hit = this.profileCache.get(key);
     if (hit) return hit;
-    const found = readJson<ProfileData | null>(path.join(this.profilesDirectory, accountId, `${profileId}.json`), null);
-    if (found) this.profileCache.set(key, found);
-    return found;
+    const found = readJson<ProfileDocument | LegacyProfileFile | null>(path.join(this.profilesDirectory, accountId, `${profileId}.json`), null);
+    if (!found) return null;
+    const profile = upgradeProfile(found);
+    this.profileCache.set(key, profile);
+    return profile;
   }
 
-  saveProfile(profile: ProfileData) {
+  saveProfile(profile: ProfileDocument) {
     if (!validSegment(profile.accountId) || !validSegment(profile.profileId)) {
       throw new Error("Invalid profile identity");
     }
-    writeJson(path.join(this.profilesDirectory, profile.accountId, `${profile.profileId}.json`), profile);
     this.profileCache.set(`${profile.accountId}:${profile.profileId}`, profile);
+    writer.schedule(path.join(this.profilesDirectory, profile.accountId, `${profile.profileId}.json`), () => profileJson(profile));
   }
 
-  getDefaultProfile(profileId: string): Record<string, unknown> | null {
-    if (!validSegment(profileId)) return null;
-    return readJson<Record<string, unknown> | null>(path.join(DATA_ROOT, "profiles", `${profileId}.json`), null);
+  getProgress<T>(accountId: string, fallback: T): T {
+    if (!validSegment(accountId)) return fallback;
+    const hit = this.progressCache.get(accountId);
+    if (hit !== undefined) return structuredClone(hit) as T;
+    const found = readJson<T>(path.join(this.progressDirectory, `${accountId}.json`), fallback);
+    this.progressCache.set(accountId, found);
+    return structuredClone(found);
+  }
+
+  saveProgress(accountId: string, value: unknown) {
+    if (!validSegment(accountId)) throw new Error("Invalid account id");
+    const snapshot = structuredClone(value);
+    this.progressCache.set(accountId, snapshot);
+    writer.schedule(path.join(this.progressDirectory, `${accountId}.json`), () => JSON.stringify(snapshot));
   }
 
   listDeviceAuths(accountId: string): DeviceAuthData[] {

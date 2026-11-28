@@ -1,15 +1,21 @@
 {
+  "_id": "6b03d703cfe6431996dfabb9a4f1185a_theater0",
+  "created": "2026-11-09T19:59:10.235Z",
+  "updated": "2026-11-22T09:25:51.970Z",
+  "rvn": 2,
+  "wipeNumber": 1,
   "accountId": "6b03d703cfe6431996dfabb9a4f1185a",
   "profileId": "theater0",
-  "rvn": 1,
-  "commandRevision": 0,
-  "data": {
-    "created": "2026-10-23T12:38:49.305Z",
-    "wipeNumber": 1,
-    "version": "versa_v1",
-    "items": {},
-    "stats": {
-      "attributes": {}
+  "version": "versa",
+  "items": {},
+  "stats": {
+    "attributes": {
+      "player_loadout": {
+        "bPlayerIsNew": true,
+        "pinnedSchematicInstances": [],
+        "zonesCompleted": 0
+      }
     }
-  }
+  },
+  "commandRevision": 0
 }

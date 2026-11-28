@@ -1,0 +1,25 @@
+{
+  "sections": [
+    {
+      "id": "Featured",
+      "name": "Featured",
+      "offers": [
+        { "items": ["AthenaCharacter:CID_102_Athena_Commando_M_Raven", "AthenaBackpack:BID_036_Raven"], "price": 2000, "tileSize": "DoubleWide" },
+        { "items": ["AthenaCharacter:CID_084_Athena_Commando_M_Assassin"], "price": 1500, "tileSize": "Normal" },
+        { "items": ["AthenaCharacter:CID_050_Athena_Commando_M_HolidayNutcracker"], "price": 2000, "regularPrice": 2500, "tileSize": "Normal" }
+      ]
+    },
+    {
+      "id": "Daily",
+      "name": "Daily",
+      "offers": [
+        { "items": ["AthenaCharacter:CID_028_Athena_Commando_F"], "price": 1200, "tileSize": "Small" },
+        { "items": ["AthenaCharacter:CID_038_Athena_Commando_M_Disco"], "price": 1200, "tileSize": "Small" },
+        { "items": ["AthenaPickaxe:Pickaxe_ID_011_Medieval"], "price": 800, "tileSize": "Small" },
+        { "items": ["AthenaGlider:Glider_Warthog"], "price": 500, "tileSize": "Small" },
+        { "items": ["AthenaDance:EID_BestMates"], "price": 500, "tileSize": "Small" },
+        { "items": ["AthenaDance:EID_Fresh"], "price": 500, "tileSize": "Small" }
+      ]
+    }
+  ]
+}
